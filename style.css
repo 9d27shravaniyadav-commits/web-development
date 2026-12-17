@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f1f4f9;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* Header */
+
+header {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+/* Profile */
+
+.profile {
+    background-color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.profile img {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #1e3a8a;
+    margin-bottom: 15px;
+}
+
+.profile h2 {
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+.profile p {
+    color: #666;
+}
+
+/* Common Sections */
+
+section:not(.profile) {
+    background-color: white;
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #dbeafe;
+    padding-bottom: 8px;
+}
+
+/* About */
+
+#about p {
+    text-align: justify;
+}
+
+/* Education */
+
+.education-card {
+    background-color: #f2f5fa;
+    padding: 18px;
+    margin: 15px 0;
+    border-left: 5px solid #1e3a8a;
+    border-radius: 8px;
+}
+
+.education-card h3 {
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.education-card p {
+    margin: 5px 0;
+}
+
+/* Skills */
+
+#skills ul,
+#hobbies ul {
+    padding-left: 25px;
+}
+
+#skills li,
+#hobbies li {
+    margin: 8px 0;
+}
+
+/* Projects */
+
+.project-card {
+    background-color: #f2f5fa;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #1e3a8a;
+    border-radius: 8px;
+}
+
+.project-card h3 {
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+/* Career */
+
+#career p {
+    text-align: justify;
+}
+
+/* Contact */
+
+#contact p {
+    margin: 12px 0;
+}
+
+#contact a {
+    color: #1e40af;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+#contact a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .profile img {
+        width: 140px;
+        height: 140px;
+    }
+
+    section:not(.profile) {
+        margin: 15px;
+        padding: 18px;
+    }
+}
