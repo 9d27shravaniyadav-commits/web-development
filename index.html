@@ -1,178 +1,596 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>My Personal Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Spice Garden Restaurant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #fffaf2;
+        }
+
+        
+        .navbar {
+            background-color: #321b12;
+        }
+
+        .navbar-brand {
+            color: #ffcc80 !important;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 15px;
+        }
+
+        .nav-link:hover {
+            color: #ffcc80 !important;
+        }
+
+        
+        .page {
+            display: none !important;
+        }
+
+        .page.active {
+            display: block !important;
+        }
+
+        .page.home.active {
+            display: flex !important;
+        }
+
+        /* Home Banner */
+        .home {
+            height: 550px;
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+            url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1500");
+            background-size: cover;
+            background-position: center;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .home h1 {
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .home p {
+            font-size: 22px;
+        }
+
+        
+        .section-title {
+            text-align: center;
+            color: #7b3017;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        section {
+            padding: 65px 0;
+        }
+
+        
+        .about-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        
+        .food-card {
+            border: none;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+            height: 100%;
+        }
+
+        .food-card img {
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .food-card h5 {
+            color: #7b3017;
+            font-weight: bold;
+        }
+
+        .price {
+            color: #a34216;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        
+        .gallery-img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        
+        .contact-box {
+            background-color: #f5e4d2;
+            padding: 25px;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        .contact-box h4 {
+            color: #7b3017;
+            font-weight: bold;
+        }
+
+        
+        footer {
+            background-color: #321b12;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: #ffcc80;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media(max-width: 768px) {
+
+            .home h1 {
+                font-size: 35px;
+            }
+
+            .home p {
+                font-size: 17px;
+            }
+
+            .home {
+                height: 400px;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
 
-    <header>
-        <h1>Shravani Rajendra Yadav</h1>
-        <p>Web Development Student | BE Information Technology</p>
-    </header>
 
-    <!-- Profile Section -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
 
-    <section class="profile">
-        <img src="profilepicture.jpg" alt="My Profile Picture">
+    <div class="container">
 
-        <h2>Hello, I'm Shravani!</h2>
-        <p>Welcome to my personal portfolio website.</p>
-    </section>
+        <a class="navbar-brand" href="#" onclick="showPage('home')">
+             Spice Garden
+        </a>
 
-    <!-- About Me -->
+        <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse" data-bs-target="#mynav">
 
-    <section id="about">
-        <h2>About Me</h2>
+            <span class="navbar-toggler-icon"></span>
 
-        <p>
-            I am a Third Year BE Information Technology
-            student at Vidya Prasarak Mandal College of
-            Engineering. I am interested in web development
-            and learning new technologies. I enjoy creating
-            simple and useful applications using programming
-            languages.
-        </p>
-    </section>
+        </button>
 
-    <!-- Education -->
+        <div class="collapse navbar-collapse" id="mynav">
 
-    <section id="education">
-        <h2>Educational Qualifications</h2>
+            <ul class="navbar-nav ms-auto">
 
-        <div class="education-card">
-            <h3>Bachelor of Engineering (Information Technology)</h3>
-            <p>Vidya Prasarak Mandal College of Engineering</p>
-            <p>Currently Pursuing</p>
-            <p><strong>CGPA: 8.73 (Till 4th Semester)</strong></p>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('about')">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('menu')">Menu</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('gallery')">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" onclick="showPage('contact')">Contact Us</a>
+                </li>
+
+            </ul>
+
         </div>
 
-        <div class="education-card">
-            <h3>Higher Secondary Certificate (HSC)</h3>
-            <p>Shreerang College of Science and Commerce</p>
-            <p>Completed in 2024</p>
+    </div>
+
+</nav>
+
+
+<section class="home page active" id="home">
+
+    <div class="container">
+
+        <h1>Welcome to Spice Garden</h1>
+
+        <p>Delicious Food, Wonderful Memories</p>
+
+        <a href="#" onclick="showPage('menu')"
+        class="btn btn-warning btn-lg mt-3">
+            Explore Our Menu
+        </a>
+
+    </div>
+
+</section>
+
+
+<section class="page" id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">About Us</h2>
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6 mb-4">
+
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+                class="about-img" alt="Restaurant dining area">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h3>Welcome to Spice Garden Restaurant</h3>
+
+                <p>
+                    Spice Garden is a place where delicious food
+                    meets a wonderful dining experience.
+                    We serve freshly prepared dishes made with
+                    quality ingredients and traditional flavours.
+                </p>
+
+                <p>
+                    Our goal is to provide tasty food, friendly
+                    service and a comfortable atmosphere for
+                    families and friends.
+                </p>
+
+                <p>
+                    Visit us and enjoy a memorable dining
+                    experience with your loved ones.
+                </p>
+
+            </div>
+
         </div>
 
-        <div class="education-card">
-            <h3>Secondary School Certificate (SSC)</h3>
-            <p>Thane Police School</p>
-            <p>Completed in 2022</p>
+    </div>
+
+</section>
+
+
+<section class="page bg-light" id="menu">
+
+    <div class="container">
+
+        <h2 class="section-title">Our Special Menu</h2>
+
+        <div class="row g-4">
+
+            
+            <div class="col-md-4">
+
+                <div class="card food-card">
+
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"
+                    class="card-img-top" alt="Burger">
+
+                    <div class="card-body">
+
+                        <h5>Classic Burger</h5>
+
+                        <p>Fresh burger with cheese, vegetables and special sauce.</p>
+
+                        <p class="price">₹199</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-md-4">
+
+                <div class="card food-card">
+
+                    <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600"
+                    class="card-img-top" alt="Pasta">
+
+                    <div class="card-body">
+
+                        <h5>Italian Pasta</h5>
+
+                        <p>Delicious pasta prepared with creamy Italian sauce.</p>
+
+                        <p class="price">₹249</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-md-4">
+
+                <div class="card food-card">
+
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600"
+                    class="card-img-top" alt="Pizza">
+
+                    <div class="card-body">
+
+                        <h5>Cheese Pizza</h5>
+
+                        <p>Freshly baked pizza topped with cheese and vegetables.</p>
+
+                        <p class="price">₹299</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-md-4">
+
+                <div class="card food-card">
+
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+                    class="card-img-top" alt="Salad">
+
+                    <div class="card-body">
+
+                        <h5>Fresh Salad</h5>
+
+                        <p>Healthy salad prepared with fresh vegetables.</p>
+
+                        <p class="price">₹149</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-md-4">
+
+                <div class="card food-card">
+
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600"
+                    class="card-img-top" alt="Special Pizza">
+
+                    <div class="card-body">
+
+                        <h5>Special Pizza</h5>
+
+                        <p>Delicious pizza with a combination of fresh toppings.</p>
+
+                        <p class="price">₹349</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            
+            <div class="col-md-4">
+
+                <div class="card food-card">
+
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600"
+                    class="card-img-top" alt="Dessert">
+
+                    <div class="card-body">
+
+                        <h5>Chocolate Dessert</h5>
+
+                        <p>Sweet and delicious chocolate dessert.</p>
+
+                        <p class="price">₹179</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
-    </section>
 
-    <!-- Technical Skills -->
+    </div>
 
-    <section id="skills">
-        <h2>Technical Skills</h2>
+</section>
 
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>React.js</li>
-            <li>Java</li>
-            <li>MySQL</li>
-            <li>MongoDB</li>
-            <li>Android Development</li>
-        </ul>
-    </section>
 
-    <!-- Hobbies -->
+<section class="page" id="gallery">
 
-    <section id="hobbies">
-        <h2>Hobbies and Interests</h2>
+    <div class="container">
 
-        <ul>
-            <li>Sketching</li>
-            <li>Learning New Technologies</li>
-            <li>Web Designing</li>
-            <li>Exploring Programming Concepts</li>
-            <li>Listening to Music</li>
-        </ul>
-    </section>
+        <h2 class="section-title">Our Gallery</h2>
 
-    <!-- Projects -->
+        <div class="row g-4">
 
-    <section id="projects">
-        <h2>My Projects</h2>
+            <div class="col-md-3 col-6">
 
-        <div class="project-card">
-            <h3>1. Temperature Converter</h3>
-            <p>
-                A React.js application that converts
-                temperatures between Celsius, Fahrenheit
-                and Kelvin with dynamic background colors.
-            </p>
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600"
+                class="gallery-img" alt="Restaurant interior">
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+                class="gallery-img" alt="Fresh food">
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600"
+                class="gallery-img" alt="Grilled food">
+
+            </div>
+
+            <div class="col-md-3 col-6">
+
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600"
+                class="gallery-img" alt="Restaurant dining">
+
+            </div>
+
         </div>
 
-        <div class="project-card">
-            <h3>2. Smart To-Do List</h3>
-            <p>
-                A task management application that allows
-                users to add, complete and delete tasks.
-            </p>
+    </div>
+
+</section>
+
+
+<section class="page bg-light" id="contact">
+
+    <div class="container">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="contact-box">
+
+                    <h4>Our Address</h4>
+
+                    <p>Spice Garden Restaurant, Thane, Maharashtra, India.</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="contact-box">
+
+                    <h4>Phone Number</h4>
+
+                    <p>+91 9876543210</p>
+
+                    <p>Email: spicegarden@gmail.com</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="contact-box">
+
+                    <h4>Opening Hours</h4>
+
+                    <p>Monday - Friday: 10 AM - 10 PM</p>
+
+                    <p>Saturday - Sunday: 11 AM - 11 PM</p>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="project-card">
-            <h3>3. AI-Based Student Attendance System</h3>
-            <p>
-                A project designed to automate student
-                attendance using face recognition technology.
-            </p>
-        </div>
-    </section>
+    </div>
 
-    <!-- Career Objective -->
+</section>
 
-    <section id="career">
-        <h2>Career Objective</h2>
 
-        <p>
-            To build a successful career in the IT industry
-            by improving my technical knowledge, developing
-            practical skills and creating innovative
-            web applications.
-        </p>
-    </section>
+<footer>
 
-    <!-- Contact -->
+    <h4>Spice Garden Restaurant</h4>
 
-    <section id="contact">
-        <h2>Contact Me</h2>
+    <p>Delicious Food, Wonderful Memories</p>
 
-        <p>
-            Email:
-            <a href="mailto:shravaniyadav9159@gmail.com">
-                shravaniyadav9159@gmail.com
-            </a>
-        </p>
+    <div>
 
-        <p>
-            GitHub:
-            <a href="https://github.com/9d27shravaniyadav-commits"
-               target="_blank">
-                Visit My GitHub
-            </a>
-        </p>
+        <a href="https://www.instagram.com/">Instagram</a>
 
-        <p>
-            LinkedIn:
-            <a href="https://www.linkedin.com/in/shravani-yadav-45a552454"
-               target="_blank">
-                Visit My LinkedIn
-            </a>
-        </p>
-    </section>
+        <a href="https://www.facebook.com/">Facebook</a>
 
-    <!-- Footer -->
+        <a href="https://www.youtube.com/">YouTube</a>
 
-    <footer>
-        <p>
-            © 2026 Shravani Rajendra Yadav.
-            All Rights Reserved.
-        </p>
-    </footer>
+    </div>
+
+    <hr>
+
+    <p>Copyright &copy; 2026 Spice Garden Restaurant. All Rights Reserved.</p>
+
+</footer>
+
+
+<script>
+
+    function showPage(pageName) {
+
+        let pages = document.querySelectorAll(".page");
+
+        pages.forEach(function(page) {
+
+            page.classList.remove("active");
+
+        });
+
+        let selectedPage = document.getElementById(pageName);
+
+        if (selectedPage) {
+            selectedPage.classList.add("active");
+        }
+
+       
+        let navbar = document.getElementById("mynav");
+
+        let bsCollapse = bootstrap.Collapse.getInstance(navbar);
+
+        if (bsCollapse) {
+            bsCollapse.hide();
+        }
+
+        
+        window.scrollTo(0, 0);
+
+    }
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
